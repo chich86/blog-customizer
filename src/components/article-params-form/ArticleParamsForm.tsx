@@ -6,6 +6,7 @@ import { Button } from 'src/ui/button';
 import { Select } from 'src/ui/select';
 import { RadioGroup } from 'src/ui/radio-group';
 import { Separator } from 'src/ui/separator';
+import { Text } from 'src/ui/text';
 
 import {
 	ArticleStateType,
@@ -80,6 +81,10 @@ export const ArticleParamsForm = ({
 					[styles.container_open]: isOpen,
 				})}>
 				<form className={styles.form}>
+					<Text as='h2' size={31} weight={800} uppercase>
+						Задайте параметры
+					</Text>
+
 					<Select
 						title='Шрифт'
 						options={fontFamilyOptions}
@@ -117,6 +122,8 @@ export const ArticleParamsForm = ({
 						}
 					/>
 
+					<Separator />
+
 					<Select
 						title='Цвет фона'
 						options={backgroundColors}
@@ -129,9 +136,8 @@ export const ArticleParamsForm = ({
 						}
 					/>
 
-					<RadioGroup
+					<Select
 						title='Ширина контента'
-						name='contentWidth'
 						options={contentWidthArr}
 						selected={formState.contentWidth}
 						onChange={(option) =>
@@ -141,8 +147,6 @@ export const ArticleParamsForm = ({
 							}))
 						}
 					/>
-
-					<Separator />
 
 					<div className={styles.bottomContainer}>
 						<Button
